@@ -66,6 +66,7 @@ collections:
       - name: poster
         label: Póster
         widget: image
+        pattern: &web_image ['^(?:[^?#]+\.(?:[Ww][Ee][Bb][Pp]|[Pp][Nn][Gg]|[Jj][Pp][Ee]?[Gg]|[Ss][Vv][Gg]|[Aa][Vv][Ii][Ff]|[Gg][Ii][Ff])(?:[?#].*)?)?$', 'Usa una imagen WebP, PNG, JPG, SVG, AVIF o GIF.']
         required: false
         allow_external_urls: false
         hint: 'Al subirlo, se convierte a WebP y se ajusta a 900 px de ancho.'
@@ -105,6 +106,7 @@ collections:
       - name: portrait
         label: Retrato
         widget: image
+        pattern: *web_image
         required: false
         allow_external_urls: false
         hint: 'Al subirlo, se convierte a WebP y se ajusta a 256 px de ancho.'
@@ -163,6 +165,7 @@ collections:
               - name: logo
                 label: Logo
                 widget: image
+                pattern: *web_image
                 required: false
                 allow_external_urls: false
                 hint: 'Las imágenes se ajustan a 400 px y se convierten a WebP. Los SVG se conservan.'
@@ -208,6 +211,7 @@ collections:
               - name: file
                 label: Imagen
                 widget: image
+                pattern: *web_image
                 allow_external_urls: false
                 hint: 'Al subirla, se convierte a WebP y se ajusta a 1200 px de ancho.'
                 media_processing:

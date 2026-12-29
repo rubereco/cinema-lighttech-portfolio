@@ -80,6 +80,20 @@ function writeAggregate(name, items) {
   console.log(`  ${name}: ${items.length} entries`);
 }
 
+function checkImage(owner, image) {
+  if (!image) return;
+  const file = image.split(/[?#]/, 1)[0].replace(/^\/+/, "");
+  if (!/\.(webp|png|jpe?g|svg|avif|gif)$/i.test(file)) {
+    throw new Error(`${owner}: unsupported web image format: ${image}`);
+  }
+  if (!fs.existsSync(path.join(root, file))) {
+    throw new Error(`${owner}: image file does not exist: ${image}`);
+  }
+}
+
+const { companies } = JSON.parse(fs.readFileSync(path.join(root, "data/companies.json"), "utf8"));
+for (const company of companies) checkImage(company.id, company.logo);
+
 const films = readCollection("films");
 const ids = new Set();
 // Keep the public data format stable while editors maintain just one ordered list.
@@ -104,12 +118,10 @@ for (const film of films) {
   if (!film.title || !Number.isInteger(film.year)) {
     throw new Error(`${film.id}: title and year are required`);
   }
-  if (film.displayOrder != null) {
-    if (!film.poster) throw new Error(`${film.id}: a visible film needs a poster`);
-    if (!fs.existsSync(path.join(root, film.poster.replace(/^\/+/, "")))) {
-      throw new Error(`${film.id}: poster file does not exist`);
-    }
+  if (film.displayOrder != null && !film.poster) {
+    throw new Error(`${film.id}: a visible film needs a poster`);
   }
+  checkImage(film.id, film.poster);
   if (film.trailerUrl) {
     const url = new URL(film.trailerUrl);
     if (url.protocol !== "https:") throw new Error(`${film.id}: trailer URL must use HTTPS`);
@@ -131,9 +143,7 @@ for (const photo of heroPhotos) {
   if (!photo.id || !photo.file || !["big", "small"].includes(photo.size) || photoIds.has(photo.id)) {
     throw new Error(`Invalid or duplicate hero photo: ${photo.id}`);
   }
-  if (!fs.existsSync(path.join(root, photo.file.replace(/^\/+/, "")))) {
-    throw new Error(`Hero photo ${photo.id}: image file does not exist: ${photo.file}`);
-  }
+  checkImage(photo.id, photo.file);
   photoIds.add(photo.id);
 }
 if (!heroPhotos.some(photo => photo.size === "big") || !heroPhotos.some(photo => photo.size === "small")) {
@@ -142,6 +152,7 @@ if (!heroPhotos.some(photo => photo.size === "big") || !heroPhotos.some(photo =>
 
 const people = readCollection("people");
 for (const person of people) {
+  checkImage(person.id, person.portrait);
   if (!person.name) throw new Error(`${person.id}: name is required`);
   if (person.linkType && !personDescription.linkTypes.includes(person.linkType)) {
     throw new Error(`${person.id}: invalid link type ${person.linkType}`);
