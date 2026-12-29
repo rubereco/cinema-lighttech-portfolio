@@ -31,6 +31,8 @@ collections:
     label: Películas
     label_singular: Película
     folder: data/films
+    summary: '{{title}} ({{year}}) · Orden {{displayOrder}}'
+    sortable_fields: [displayOrder, title, year]
     extension: json
     format: json
     create: true
@@ -73,7 +75,7 @@ collections:
           quality: 85
           strip_metadata: true
           width: 900
-      - { name: displayOrder, label: 'Orden en Trabajo seleccionado', widget: number, value_type: int, min: 1, required: false, hint: 'Un número distinto para cada película. Déjalo vacío para ocultarla del carrusel.' }
+      - { name: displayOrder, label: 'Orden en Trabajo seleccionado', widget: number, value_type: int, min: 1, required: false, hint: 'El número más alto aparece primero. Para poner esta película al principio, suma 1 al número más alto de la lista. No repitas números. Déjalo vacío para ocultarla del carrusel.' }
       - { name: trailerUrl, label: 'URL del tráiler', widget: string, required: false, hint: 'YouTube y Vimeo se reproducen aquí; RTVE, IMDb y otros enlaces se abren en su web.' }
 
   - name: people

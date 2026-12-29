@@ -24,7 +24,7 @@ This is deployment-based publishing. Admin edits do not update an already open v
 | Hero and About photos | Hero carrusel | `data/hero.json` | `assets/js/hero-carousel.js`, `assets/js/about-carousel.js` |
 | English/Spanish copy | Traducciones | `data/i18n.json` | `assets/js/i18n.js` on the home and legal pages |
 
-Film records are independent. They store Tarek's role and an optional trailer URL; there are no film-to-person or film-to-job relations. `displayOrder` controls Selected Work, and leaving it empty hides a film from that carousel. The build rejects duplicate orders and malformed trailer URLs.
+Film records are independent. They store Tarek's role and an optional trailer URL. Selected Work shows the highest `displayOrder` first. To add a film at the front, give it one more than the highest current number. Leave the field blank to hide a film. The build rejects duplicate orders and malformed trailer URLs.
 
 YouTube and Vimeo trailers play inside the film modal. Other HTTPS trailer links open at the provider's site. Browsers generally require muted autoplay, so visitors can unmute in the player. A film without a trailer shows its poster.
 

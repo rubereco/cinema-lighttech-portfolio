@@ -116,7 +116,7 @@ for (const film of films) {
   }
 }
 films.sort((a, b) =>
-  (a.displayOrder ?? Infinity) - (b.displayOrder ?? Infinity) ||
+  (b.displayOrder ?? 0) - (a.displayOrder ?? 0) ||
   (b.year ?? 0) - (a.year ?? 0) ||
   a.id.localeCompare(b.id)
 );
