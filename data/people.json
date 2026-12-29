@@ -1,54 +1,30 @@
 {
   "people": [
     {
-      "id": "alejandro-rojas",
-      "name": "Alejandro Rojas",
-      "portrait": null
-    },
-    {
-      "id": "isabel-coixet",
-      "name": "Isabel Coixet",
-      "portrait": null
-    },
-    {
       "id": "juli-carne-martorell",
       "name": "Juli Carné Martorell",
       "portrait": "assets/images/uploads/juli-carne-martorell.webp",
       "url": "https://www.julicarnemartorell.com",
+      "linkType": "portfolio",
       "partnership": {
         "since": null,
         "categories": [
           "cinematography"
         ]
       }
-    },
-    {
-      "id": "marc-ortiz-prades",
-      "name": "Marc Ortiz Prades",
-      "portrait": null
-    },
-    {
-      "id": "miguel-faus",
-      "name": "Miguel Faus",
-      "portrait": null
     },
     {
       "id": "nils-dalmases",
       "name": "Nils Dalmases",
       "portrait": "/assets/images/uploads/nildalmases.webp",
       "url": "https://nilsdalmases.com",
+      "linkType": "portfolio",
       "partnership": {
         "since": null,
         "categories": [
           "cinematography"
         ]
       }
-    },
-    {
-      "id": "tarek-recolons",
-      "name": "Tarek Recolons",
-      "portrait": null,
-      "url": "https://www.imdb.com/name/nm5007366/"
     }
   ]
 }
