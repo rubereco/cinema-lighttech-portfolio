@@ -45,6 +45,13 @@
       "logo": "/assets/images/uploads/logo-fondo-negro-calidad-1-.tif",
       "url": "https://www.servicevision.es",
       "kind": "equipment-house"
+    },
+    {
+      "id": "cinetel",
+      "name": "Cinetel",
+      "kind": "equipment-house",
+      "logo": "/assets/images/uploads/cinetel-logo.svg",
+      "url": "https://www.cinetel.es/"
     }
   ]
 }
