@@ -82,14 +82,24 @@ function writeAggregate(name, items) {
 
 const films = readCollection("films");
 const ids = new Set();
-const positions = new Set();
+// Keep the public data format stable while editors maintain just one ordered list.
+const { visible } = JSON.parse(fs.readFileSync(path.join(root, "data/film-order.json"), "utf8"));
+if (!Array.isArray(visible) || visible.some(id => typeof id !== "string" || !id) ||
+    new Set(visible).size !== visible.length) {
+  throw new Error("film-order.json: expected a list of unique film IDs");
+}
+// Deleted films may still be listed until the editor next removes them.
+const ranks = new Map(visible.map((id, index) => [id, visible.length - index]));
 for (const film of films) {
   if (ids.has(film.id)) throw new Error(`Duplicate film id: ${film.id}`);
   ids.add(film.id);
-  // Decap can serialize a cleared optional number field as an empty string.
-  // A blank order intentionally hides the film from Selected Work.
-  if (typeof film.displayOrder === "string" && !film.displayOrder.trim()) {
-    film.displayOrder = null;
+  delete film.displayOrder;
+  if (ranks.has(film.id)) {
+    // Keep displayOrder before trailerUrl in the serialized public catalog.
+    const { trailerUrl } = film;
+    delete film.trailerUrl;
+    film.displayOrder = ranks.get(film.id);
+    if (trailerUrl !== undefined) film.trailerUrl = trailerUrl;
   }
   if (!film.title || !Number.isInteger(film.year)) {
     throw new Error(`${film.id}: title and year are required`);
@@ -99,13 +109,6 @@ for (const film of films) {
     if (!fs.existsSync(path.join(root, film.poster.replace(/^\/+/, "")))) {
       throw new Error(`${film.id}: poster file does not exist`);
     }
-    if (!Number.isInteger(film.displayOrder) || film.displayOrder < 1) {
-      throw new Error(`${film.id}: displayOrder must be a positive integer`);
-    }
-    if (positions.has(film.displayOrder)) {
-      throw new Error(`${film.id}: duplicate displayOrder ${film.displayOrder}`);
-    }
-    positions.add(film.displayOrder);
   }
   if (film.trailerUrl) {
     const url = new URL(film.trailerUrl);

@@ -1,0 +1,19 @@
+.film-order { color: #233447; font: 14px/1.45 system-ui, sans-serif; }
+.film-order section { margin: 12px 0; padding: 10px; background: #f3f6f9; border-radius: 8px; }
+.film-order h3 { margin: 0 0 8px; font-size: 15px; }
+.film-order small { display: block; color: #546778; font-size: 12px; }
+.film-order [role=status] { color: #096958; }
+.film-order :is(ul,ol) { margin: 0; padding: 0; list-style: none; }
+.film-order ul { max-height: 24vh; overflow-y: auto; }
+.film-order .fo-row { display: flex; align-items: center; gap: 6px; background: white; padding: 6px; border-bottom: 1px solid #dfe6ed; }
+.film-order .fo-dragging { background: #d3e6f9; }
+.film-order .fo-grip { font-size: 22px; color: #546778; padding: 8px 5px; cursor: grab; touch-action: none; user-select: none; }
+.film-order .fo-grip:active { cursor: grabbing; }
+.film-order img { width: 34px; height: 48px; object-fit: cover; border-radius: 3px; }
+.film-order .fo-name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.film-order button { background: #edf2f7; border: 0; border-radius: 5px; min-width: 32px; min-height: 36px; padding: 5px; color: #254766; cursor: pointer; }
+.film-order button:hover:not(:disabled) { background: #d3e6f9; }
+.film-order button:disabled { opacity: .4; cursor: default; }
+.film-order .fo-last { text-align: center; padding: 12px; color: #546778; }
+.film-order .fo-before { box-shadow: inset 0 3px #087ec0; }
+.film-order .fo-hide { outline: 2px dashed #087ec0; }

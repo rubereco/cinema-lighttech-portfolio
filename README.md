@@ -17,14 +17,15 @@ This is deployment-based publishing. Admin edits do not update an already open v
 
 | Content | Admin collection | Source file | Public reader |
 | --- | --- | --- | --- |
-| Film, order, role, trailer | Películas | `data/films/<id>.json` | `assets/js/main.js`, `assets/js/film-modal.js` via `data/films.json` |
+| Film, role, trailer | Películas | `data/films/<id>.json` | `assets/js/main.js`, `assets/js/film-modal.js` via `data/films.json` |
+| Carousel order and visibility | Ordenar películas | `data/film-order.json` | Build generates `displayOrder` in `data/films.json` |
 | Partner people | Personas | `data/people/<id>.json` | `assets/js/partners.js` via `data/people.json` |
 | Companies | Empresas | `data/companies.json` | `assets/js/partners.js` |
 | Contact links and legal email | Sitio | `data/site.json` | `assets/js/site-content.js` on both pages |
 | Hero and About photos | Hero carrusel | `data/hero.json` | `assets/js/hero-carousel.js`, `assets/js/about-carousel.js` |
 | English/Spanish copy | Traducciones | `data/i18n.json` | `assets/js/i18n.js` on the home and legal pages |
 
-Film records are independent. They store Tarek's role and an optional trailer URL. Selected Work shows the highest `displayOrder` first. To add a film at the front, give it one more than the highest current number. Leave the field blank to hide a film. The build rejects duplicate orders and malformed trailer URLs.
+Film records are independent. They store Tarek's role and an optional trailer URL. Publish a new film with a poster, wait for deployment, then open **Ordenar películas → Trabajo seleccionado**. Drag it from Ocultas into position or use the buttons. Save and publish the order. The editor loads the deployed film catalog and saves only the ordered IDs of visible films. Unlisted films stay hidden. Deleted IDs are ignored by the build and can be removed in the editor.
 
 YouTube and Vimeo trailers play inside the film modal. Other HTTPS trailer links open at the provider's site. Browsers generally require muted autoplay, so visitors can unmute in the player. A film without a trailer shows its poster.
 
