@@ -38,6 +38,13 @@
       "kind": "equipment-house",
       "logo": "assets/images/uploads/cinetecnico.webp",
       "url": "https://cinetecnico.com/"
+    },
+    {
+      "id": "service-vision",
+      "name": "Service Vision",
+      "logo": "/assets/images/uploads/logo-fondo-negro-calidad-1-.tif",
+      "url": "https://www.servicevision.es",
+      "kind": "equipment-house"
     }
   ]
 }
